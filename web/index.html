@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Taste Profile listening study with Last.fm tags</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">CSE 482 / Taste Profile + Last.fm tags</p>
+        <h1>Listening study</h1>
+        <p class="intro">Compare four approaches to music recommendation.</p>
+      </div>
+      <div id="account-controls" class="account-controls" hidden>
+        <p>Signed in as <strong id="account-name"></strong></p>
+        <div class="account-buttons">
+          <button id="logout" type="button" class="secondary">Log out</button>
+          <button id="run" type="button" disabled>Run analysis</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="auth-panel" class="auth-panel" aria-labelledby="auth-heading" hidden>
+      <h2 id="auth-heading">Log in</h2>
+      <p id="auth-description">Log in to view results and run the analysis.</p>
+      <form id="auth-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]{3,32}" aria-describedby="username-help">
+        <p id="username-help" class="field-help">3–32 letters, numbers, periods, underscores, or hyphens.</p>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" aria-describedby="password-help">
+        <p id="password-help" class="field-help" hidden>Use 12–128 characters.</p>
+        <div id="confirm-field" hidden>
+          <label for="confirm-password">Confirm password</label>
+          <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" maxlength="128" disabled>
+        </div>
+        <p id="auth-error" class="auth-error" role="alert" hidden></p>
+        <button id="auth-submit" type="submit">Log in</button>
+      </form>
+      <p class="auth-switch"><span id="auth-switch-label">New here?</span> <button id="auth-toggle" type="button" class="text-button">Create an account</button></p>
+    </section>
+
+    <section class="status" aria-label="Analysis status" tabindex="-1" id="status-panel">
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <strong id="status-title">Checking your session…</strong>
+        <p id="status-message">Connecting to the local server.</p>
+      </div>
+      <button id="retry" type="button" class="secondary" hidden>Retry connection</button>
+    </section>
+
+    <noscript><p class="notice">Enable JavaScript to log in, view results, and run the analysis.</p></noscript>
+
+    <section id="personal-panel" class="personal-panel" aria-labelledby="personal-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="personal-heading">Your listening profile</h2>
+          <p class="section-note">Rate songs below or load a sample Taste Profile listener to see personalized recommendations and similar users.</p>
+        </div>
+        <div class="sample-controls">
+          <label class="sr-only" for="sample-select">Sample listener profile</label>
+          <select id="sample-select" disabled></select>
+          <button id="load-sample" type="button" class="secondary" disabled>Load sample listener</button>
+        </div>
+      </div>
+
+      <form id="rating-form" class="rating-form">
+        <div class="rating-field rating-filter-field">
+          <label for="song-filter">Filter songs</label>
+          <input id="song-filter" type="search" placeholder="Search artist or title…" autocomplete="off">
+        </div>
+        <div class="rating-field rating-song-field">
+          <label for="song-select">Song</label>
+          <select id="song-select" required></select>
+        </div>
+        <div class="rating-field rating-score-field">
+          <label for="rating-value">Rating</label>
+          <select id="rating-value">
+            <option value="5">5 / 5</option>
+            <option value="4">4 / 5</option>
+            <option value="3">3 / 5</option>
+            <option value="2">2 / 5</option>
+            <option value="1">1 / 5</option>
+          </select>
+        </div>
+        <button id="save-rating" type="submit" disabled>Save rating</button>
+      </form>
+      <p id="profile-error" class="auth-error" role="alert" hidden></p>
+
+      <div class="personal-block">
+        <h3>Songs you have rated</h3>
+        <p id="rated-empty" class="section-note">No songs rated yet. Save a rating above or load a sample listener profile.</p>
+        <div id="rated-scroll" class="table-scroll" role="region" aria-label="Rated songs table" tabindex="0" hidden>
+          <table>
+            <caption class="sr-only">Songs you have rated and their tags</caption>
+            <thead><tr><th scope="col">Song</th><th scope="col">Artist</th><th scope="col">Tags</th><th scope="col">Rating</th><th scope="col">Action</th></tr></thead>
+            <tbody id="rated-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="personal-block">
+        <div class="section-header">
+          <h3>Recommended songs you haven’t rated</h3>
+          <div class="method-picker">
+            <label for="rec-method">Method</label>
+            <select id="rec-method">
+              <option value="hybrid">Items + Last.fm tags</option>
+              <option value="item">Item neighbors</option>
+              <option value="user">User neighbors</option>
+            </select>
+          </div>
+        </div>
+        <p id="rec-empty" class="section-note">Rate at least one song to see recommendations for unrated tracks.</p>
+        <div id="rec-scroll" class="table-scroll" role="region" aria-label="Recommended unrated songs table" tabindex="0" hidden>
+          <table>
+            <caption class="sr-only">Recommended unrated songs with estimated ratings</caption>
+            <thead><tr><th scope="col">Song</th><th scope="col">Artist</th><th scope="col">Tags</th><th scope="col">Est. rating</th><th scope="col">Action</th></tr></thead>
+            <tbody id="rec-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="personal-block">
+        <h3>Users with similar preferences</h3>
+        <p id="users-empty" class="section-note">Rate at least one song to discover listeners who share your preferences.</p>
+        <div id="users-scroll" class="table-scroll" role="region" aria-label="Similar users table" tabindex="0" hidden>
+          <table>
+            <caption class="sr-only">Other users and Taste Profile listeners with highest cosine similarity</caption>
+            <thead><tr><th scope="col">User</th><th scope="col">Source</th><th scope="col">Similarity</th><th scope="col">Shared songs</th><th scope="col">Top tracks</th></tr></thead>
+            <tbody id="similar-user-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="empty" class="empty" hidden>
+      <h2>No results yet</h2>
+      <p>Run the analysis to prepare the listening data and compare all four methods.</p>
+    </section>
+
+    <div id="report" aria-busy="false" hidden>
+      <dl class="summary" aria-label="Dataset summary">
+        <div><dt>Listeners</dt><dd id="users">—</dd></div>
+        <div><dt>Songs</dt><dd id="songs">—</dd></div>
+        <div><dt>Training pairs</dt><dd id="training">—</dd></div>
+        <div><dt>Held-out pairs</dt><dd id="held-out">—</dd></div>
+      </dl>
+
+      <section id="results" tabindex="-1" aria-labelledby="results-heading">
+        <div class="section-header">
+          <h2 id="results-heading">Model results</h2>
+          <nav class="downloads" aria-label="Download results">
+            <a href="/downloads/model_metrics.csv" download>Download CSV</a>
+            <a href="/downloads/results.json" download>Download JSON</a>
+          </nav>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Model results table" tabindex="0">
+          <table>
+            <caption class="sr-only">Recommendation quality for each method. Higher Recall@10 and NDCG@10 are better.</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Recall@10</th><th scope="col">NDCG@10</th><th scope="col">Held-out hits</th><th scope="col">Songs shown</th></tr></thead>
+            <tbody id="model-rows"></tbody>
+          </table>
+        </div>
+        <p class="table-note">Higher scores are better. Recall measures how many held-out songs were recovered; NDCG also rewards placing them near the top. Both use ten recommendations per listener.</p>
+        <p id="verification" class="verification"></p>
+      </section>
+
+      <section class="details" aria-label="Study details">
+        <details>
+          <summary>Paired comparisons</summary>
+          <p>Difference in mean Recall@10, in percentage points. Intervals use 2,000 paired bootstrap resamples. An interval spanning zero does not establish a clear difference.</p>
+          <div class="table-scroll" role="region" aria-label="Paired comparisons table" tabindex="0">
+            <table>
+              <caption class="sr-only">Mean differences and 95% bootstrap intervals</caption>
+              <thead><tr><th scope="col">Comparison</th><th scope="col">Difference</th><th scope="col">95% interval</th></tr></thead>
+              <tbody id="comparison-rows"></tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>Song neighbors</summary>
+          <p id="anchor"></p>
+          <div class="table-scroll" role="region" aria-label="Song neighbors table" tabindex="0">
+            <table>
+              <caption class="sr-only">The three closest songs by listening similarity</caption>
+              <thead><tr><th scope="col">Song</th><th scope="col">Artist</th><th scope="col">Similarity</th><th scope="col">Shared listeners</th></tr></thead>
+              <tbody id="neighbor-rows"></tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>About the study</summary>
+          <p id="study-summary"></p>
+          <p>Listeners and held-out songs are selected with deterministic hashes. Each neighborhood uses up to 30 other listeners or songs. The hybrid combines 80% listening similarity with 20% Last.fm tag similarity.</p>
+          <p>The reference check compares the full numerical results and song labels with the recorded Hadoop baseline. Custom input directories are analyzed without a reference check.</p>
+        </details>
+      </section>
+    </div>
+    <footer>Taste Profile study with Last.fm tags <span>Local analysis · no external services</span></footer>
+  </main>
+</body>
+</html>

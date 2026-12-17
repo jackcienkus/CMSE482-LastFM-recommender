@@ -1,0 +1,117 @@
+{
+  "changed_neighborhood_count": 1,
+  "changed_neighborhoods": [
+    {
+      "song": "SOCZDGH12A6D4FAABA",
+      "label": {
+        "artist": "Talking Heads",
+        "title": "Psycho Killer (Acoustic)",
+        "tags": [
+          "70s",
+          "80s",
+          "acoustic",
+          "american",
+          "classic",
+          "favorite",
+          "rock"
+        ]
+      },
+      "neighbors_changed": [
+        {
+          "song": "SOWRTJD12A8C132704",
+          "baseline_similarity": 0.10014901760270001,
+          "hadoop_similarity": 0.10014901760270001,
+          "baseline_selected": true,
+          "hadoop_selected": false
+        },
+        {
+          "song": "SOWWWFF12A6701C7EB",
+          "baseline_similarity": 0.10014901760270001,
+          "hadoop_similarity": 0.10014901760270004,
+          "baseline_selected": false,
+          "hadoop_selected": true
+        }
+      ]
+    }
+  ],
+  "max_similarity_error": 1.5543122344752192e-15,
+  "max_weight_error": 0.026264585801451818,
+  "changed_top10_orderings": 4,
+  "users_with_recall_changes": [
+    {
+      "cohort_row": 388,
+      "test_count": 5,
+      "baseline_recall": 0.0,
+      "hadoop_recall": 0.2,
+      "cutoff_songs": [
+        {
+          "song": "SOCZDGH12A6D4FAABA",
+          "label": {
+            "artist": "Talking Heads",
+            "title": "Psycho Killer (Acoustic)",
+            "tags": [
+              "70s",
+              "80s",
+              "acoustic",
+              "american",
+              "classic",
+              "favorite",
+              "rock"
+            ]
+          },
+          "held_out": false,
+          "baseline_score": 0.1254448430909155,
+          "hadoop_score": 0.10723961949406441,
+          "baseline_top10": true,
+          "hadoop_top10": false
+        },
+        {
+          "song": "SOTLWOA12A6D4F7DB3",
+          "label": {
+            "artist": "Rammstein",
+            "title": "AMOUR",
+            "tags": [
+              "00s",
+              "alternative",
+              "awesome",
+              "beautiful",
+              "electronic",
+              "favorites",
+              "favourite",
+              "favourites",
+              "hardcore",
+              "love",
+              "mellow",
+              "metal",
+              "rock",
+              "sad"
+            ]
+          },
+          "held_out": true,
+          "baseline_score": 0.124674131582414,
+          "hadoop_score": 0.12467413158241399,
+          "baseline_top10": false,
+          "hadoop_top10": true
+        }
+      ]
+    }
+  ],
+  "baseline_metrics": {
+    "recall": 0.21087558275058274,
+    "ndcg": 0.15103112180480874,
+    "hits": 962,
+    "shown": 830,
+    "coverage": 1.0,
+    "precision": 0.048100000000000004,
+    "hit": 0.3345
+  },
+  "hadoop_metrics": {
+    "recall": 0.21097558275058276,
+    "ndcg": 0.15108014144772444,
+    "hits": 963,
+    "shown": 830,
+    "coverage": 1.0,
+    "precision": 0.04815,
+    "hit": 0.335
+  }
+}

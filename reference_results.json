@@ -1,0 +1,206 @@
+{
+  "info": {
+    "raw_pairs": 2000000,
+    "raw_songs": 10000,
+    "raw_tracks": 10674,
+    "raw_tags_total": 85849,
+    "tagtypes": 66,
+    "cross_songs": 10000,
+    "raw_bad": 18913,
+    "ambiguous": 251,
+    "single_track_tagged": 886,
+    "excluded_flagged": 56,
+    "joined": 830,
+    "joined_pairs": 230344,
+    "joined_users": 57614,
+    "eligible": 7333,
+    "users": 2000,
+    "songs": 830,
+    "cohort_pairs": 26538,
+    "plays": 80656,
+    "train_pairs": 22136,
+    "test_pairs": 4402,
+    "median_history": 11.0,
+    "p90_history": 21.0,
+    "max_history": 72,
+    "quant": [
+      8.0,
+      9.0,
+      11.0,
+      15.0,
+      21.0,
+      72.0
+    ],
+    "density": 0.015986746987951807,
+    "median_plays": 1.0,
+    "one_plays": 0.5146582259401613,
+    "n_train_songs": 830,
+    "n_sample_songs": 830,
+    "cold_test": 0,
+    "top10n": 83,
+    "top10share": 0.4532745497023137,
+    "catalog_tag_counts": [
+      [
+        "pop",
+        631
+      ],
+      [
+        "rock",
+        584
+      ],
+      [
+        "favorites",
+        530
+      ],
+      [
+        "love",
+        448
+      ],
+      [
+        "alternative",
+        371
+      ],
+      [
+        "beautiful",
+        315
+      ],
+      [
+        "awesome",
+        308
+      ]
+    ],
+    "num_tags": 66,
+    "topsongs": [
+      [
+        [
+          "OneRepublic",
+          "Secrets"
+        ],
+        517
+      ],
+      [
+        [
+          "Coldplay",
+          "The Scientist"
+        ],
+        444
+      ],
+      [
+        [
+          "Dwight Yoakam",
+          "You're The One"
+        ],
+        383
+      ],
+      [
+        [
+          "Radiohead",
+          "Creep (Explicit)"
+        ],
+        379
+      ],
+      [
+        [
+          "Jason Mraz & Colbie Caillat",
+          "Lucky (Album Version)"
+        ],
+        364
+      ]
+    ],
+    "n_user_pairs": 1999000,
+    "n_item_pairs": 344035
+  },
+  "models": {
+    "Popularity": {
+      "recall": 0.1738497710622711,
+      "ndcg": 0.11069644132329205,
+      "hits": 806,
+      "shown": 38,
+      "coverage": 0.04578313253012048,
+      "precision": 0.040299999999999996,
+      "hit": 0.284
+    },
+    "User neighbors": {
+      "recall": 0.21400891608391606,
+      "ndcg": 0.14994753906436556,
+      "hits": 960,
+      "shown": 561,
+      "coverage": 0.6759036144578313,
+      "precision": 0.048,
+      "hit": 0.3445
+    },
+    "Item neighbors": {
+      "recall": 0.21492265512265513,
+      "ndcg": 0.14984711549620988,
+      "hits": 975,
+      "shown": 829,
+      "coverage": 0.9987951807228915,
+      "precision": 0.04875,
+      "hit": 0.342
+    },
+    "Items + Last.fm tags": {
+      "recall": 0.21097558275058276,
+      "ndcg": 0.15108014144772444,
+      "hits": 963,
+      "shown": 830,
+      "coverage": 1.0,
+      "precision": 0.04815,
+      "hit": 0.335
+    }
+  },
+  "diffs": {
+    "User neighbors vs Popularity": [
+      0.04015914502164502,
+      0.028040457702020204,
+      0.05276510912698411
+    ],
+    "Item neighbors vs Popularity": [
+      0.04107288406038406,
+      0.025682914273226772,
+      0.0570794177003552
+    ],
+    "Item neighbors vs User neighbors": [
+      0.0009137390387390382,
+      -0.0124368851981352,
+      0.014061873508435997
+    ],
+    "Items + Last.fm tags vs Item neighbors": [
+      -0.003947072372072373,
+      -0.014098404442779443,
+      0.006060346320346319
+    ]
+  },
+  "example": {
+    "anchor": [
+      "OneRepublic",
+      "Secrets"
+    ],
+    "listeners": 448,
+    "neighbors": [
+      [
+        [
+          "Jason Mraz & Colbie Caillat",
+          "Lucky (Album Version)"
+        ],
+        0.4100981262187242,
+        160
+      ],
+      [
+        [
+          "Coldplay",
+          "The Scientist"
+        ],
+        0.3758260034191079,
+        170
+      ],
+      [
+        [
+          "Dwight Yoakam",
+          "You're The One"
+        ],
+        0.35458783345611816,
+        146
+      ]
+    ]
+  }
+}

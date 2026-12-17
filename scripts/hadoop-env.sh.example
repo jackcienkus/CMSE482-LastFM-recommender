@@ -1,0 +1,16 @@
+# Copy to .local/hadoop-env.sh, update paths for your machine, then run:
+#   source .local/hadoop-env.sh
+#
+# Note: scripts/setup_hadoop_unix.py generates .local/hadoop-env.sh automatically.
+#
+# --- macOS (Homebrew on Apple Silicon; replace /opt/homebrew with /usr/local on Intel) ---
+# export JAVA_HOME="/opt/homebrew/opt/openjdk@11/libexec/openjdk.jdk/Contents/Home"
+# export HADOOP_HOME="/opt/homebrew/opt/hadoop/libexec"
+# export HADOOP_STREAMING_JAR="$HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-3.4.2.jar"
+# export PATH="$HADOOP_HOME/bin:$PATH"
+#
+# --- Linux (manual Apache Hadoop + OpenJDK 11; replace amd64 with arm64 on ARM64) ---
+# export JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64"
+# export HADOOP_HOME="/opt/hadoop-3.4.2"
+# export HADOOP_STREAMING_JAR="$HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-3.4.2.jar"
+# export PATH="$HADOOP_HOME/bin:$PATH"

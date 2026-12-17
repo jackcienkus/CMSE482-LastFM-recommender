@@ -1,0 +1,40 @@
+{
+  "verified_at_utc": "2026-12-17T19:30:37.246448+00:00",
+  "backend": "apache-hadoop-streaming",
+  "mode": "standalone",
+  "cohort": {
+    "listeners": 3,
+    "songs": 4
+  },
+  "verified_methods": [
+    "hybrid",
+    "item",
+    "user"
+  ],
+  "recommendations_match_numpy_oracle": true,
+  "similarity_comparison_tolerance": 1e-12,
+  "rated_items_excluded": true,
+  "similar_users_verified": true,
+  "method_switches_reused_one_rating_snapshot": true,
+  "hadoop_evidence": {
+    "item_cosine": {
+      "manifest": "results/live-hadoop-evidence/item_cosine/execution.json",
+      "hadoop_version": "Hadoop 3.4.2",
+      "successful_jobs": 3
+    },
+    "tag_cosine": {
+      "manifest": "results/live-hadoop-evidence/tag_cosine/execution.json",
+      "hadoop_version": "Hadoop 3.4.2",
+      "successful_jobs": 3
+    },
+    "active_user_cosine": {
+      "manifest": "results/live-hadoop-evidence/active_user_cosine/execution.json",
+      "hadoop_version": "Hadoop 3.4.2",
+      "successful_jobs": 3
+    }
+  },
+  "real_account_database_modified": false,
+  "real_cohort_cache_modified": false,
+  "verification_script": ".verification/verify_live_hadoop.py",
+  "successful_hadoop_jobs": 9
+}

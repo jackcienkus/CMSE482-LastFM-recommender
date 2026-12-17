@@ -1,0 +1,41 @@
+{
+  "command": "python -B reproduce.py --check",
+  "backend": "Apache Hadoop Streaming",
+  "mode": "standalone via Ubuntu WSL",
+  "hadoop_version": "3.4.2",
+  "result": "PASS",
+  "comparison_tolerance": {
+    "relative": 1e-10,
+    "absolute": 1e-10
+  },
+  "reference": "reference_results.json",
+  "listeners": 2000,
+  "songs": 830,
+  "test_pairs": 4402,
+  "hadoop_jobs_completed": 9,
+  "pipelines": [
+    {
+      "name": "item_play_cosine",
+      "manifest": "results/hadoop-evidence/run-eb9f293582bd4cfda3c78b396b6714e7/execution.json",
+      "version": "Hadoop 3.4.2",
+      "jobs_completed": 3
+    },
+    {
+      "name": "tag_cosine",
+      "manifest": "results/hadoop-evidence/run-5fe4600dc95e4ba98cdcb470fa070908/execution.json",
+      "version": "Hadoop 3.4.2",
+      "jobs_completed": 3
+    },
+    {
+      "name": "user_cosine",
+      "manifest": "results/hadoop-evidence/run-f5a2dc5f7f6b4464a232699615ed0164/execution.json",
+      "version": "Hadoop 3.4.2",
+      "jobs_completed": 3
+    }
+  ],
+  "source_sha256": {
+    "reproduce.py": "1383bbc1feab197b1663e136898fc22b3aecd142671f231eb8ac816e7f4d8132",
+    "hadoop_similarity.py": "bca6ffe92c6521a7114b7e9068e093bf19fead729319700c5f4bfb2296d9edc0",
+    "reference_results.json": "4b8ae217726cf46b748188d466a26d598cbaa4b4632a581442eb86d7aed30840"
+  }
+}

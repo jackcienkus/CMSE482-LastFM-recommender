@@ -1,0 +1,89 @@
+{
+  "backend": "apache-hadoop-streaming",
+  "mode": "standalone",
+  "success": true,
+  "query_count": null,
+  "jobs": [
+    {
+      "stage": 1,
+      "command": [
+        "/mnt/c/Users/jackc/workspace/CSE482_LastFM_Reproduction/.local/runtime/hadoop-3.4.2/bin/hadoop",
+        "jar",
+        "/mnt/c/Users/jackc/workspace/CSE482_LastFM_Reproduction/.local/runtime/hadoop-3.4.2/share/hadoop/tools/lib/hadoop-streaming-3.4.2.jar",
+        "-D",
+        "mapreduce.framework.name=local",
+        "-D",
+        "fs.defaultFS=file:///",
+        "-D",
+        "mapreduce.job.reduces=1",
+        "-files",
+        "file:///mnt/c/Users/jackc/workspace/CSE482_LastFM_Reproduction/hadoop_similarity.py",
+        "-mapper",
+        "/usr/bin/python3 hadoop_similarity.py --stage norm-map",
+        "-reducer",
+        "/usr/bin/python3 hadoop_similarity.py --stage norm-reduce",
+        "-input",
+        "file:///tmp/lastfm-hadoop-7lepgod3/input",
+        "-output",
+        "file:///tmp/lastfm-hadoop-7lepgod3/stage1"
+      ],
+      "returncode": 0,
+      "log": "stage-1.log"
+    },
+    {
+      "stage": 2,
+      "command": [
+        "/mnt/c/Users/jackc/workspace/CSE482_LastFM_Reproduction/.local/runtime/hadoop-3.4.2/bin/hadoop",
+        "jar",
+        "/mnt/c/Users/jackc/workspace/CSE482_LastFM_Reproduction/.local/runtime/hadoop-3.4.2/share/hadoop/tools/lib/hadoop-streaming-3.4.2.jar",
+        "-D",
+        "mapreduce.framework.name=local",
+        "-D",
+        "fs.defaultFS=file:///",
+        "-D",
+        "mapreduce.job.reduces=1",
+        "-files",
+        "file:///mnt/c/Users/jackc/workspace/CSE482_LastFM_Reproduction/hadoop_similarity.py",
+        "-mapper",
+        "/usr/bin/python3 hadoop_similarity.py --stage cooccur-map",
+        "-reducer",
+        "/usr/bin/python3 hadoop_similarity.py --stage cooccur-reduce",
+        "-input",
+        "file:///tmp/lastfm-hadoop-7lepgod3/stage1",
+        "-output",
+        "file:///tmp/lastfm-hadoop-7lepgod3/stage2"
+      ],
+      "returncode": 0,
+      "log": "stage-2.log"
+    },
+    {
+      "stage": 3,
+      "command": [
+        "/mnt/c/Users/jackc/workspace/CSE482_LastFM_Reproduction/.local/runtime/hadoop-3.4.2/bin/hadoop",
+        "jar",
+        "/mnt/c/Users/jackc/workspace/CSE482_LastFM_Reproduction/.local/runtime/hadoop-3.4.2/share/hadoop/tools/lib/hadoop-streaming-3.4.2.jar",
+        "-D",
+        "mapreduce.framework.name=local",
+        "-D",
+        "fs.defaultFS=file:///",
+        "-D",
+        "mapreduce.job.reduces=1",
+        "-files",
+        "file:///mnt/c/Users/jackc/workspace/CSE482_LastFM_Reproduction/hadoop_similarity.py",
+        "-mapper",
+        "/usr/bin/python3 hadoop_similarity.py --stage sum-map",
+        "-reducer",
+        "/usr/bin/python3 hadoop_similarity.py --stage sum-reduce",
+        "-input",
+        "file:///tmp/lastfm-hadoop-7lepgod3/stage2",
+        "-output",
+        "file:///tmp/lastfm-hadoop-7lepgod3/stage3"
+      ],
+      "returncode": 0,
+      "log": "stage-3.log"
+    }
+  ],
+  "script_sha256": "bca6ffe92c6521a7114b7e9068e093bf19fead729319700c5f4bfb2296d9edc0",
+  "input_sha256": "a5824e92fe597d19bf1bc5eb8e203702590d4bf0e58463bc5dd938fd0c762368",
+  "hadoop_version": "Hadoop 3.4.2"
+}
